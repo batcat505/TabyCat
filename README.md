@@ -17,3 +17,6 @@ A Chrome browser extension prototype for tab management and recovery.
 - `page.js` & `watch.js` — Page/tab monitoring scripts
 - `popup.html`, `popup.css`, `popup.js` — Extension popup UI
 - `recovery.html`, `recovery.css`, `recovery.js`, `recovery-test.html` — Recovery view and test page
+
+## Play / Release
+- Releases: https://github.com/batcat505/TabyCat/releases
