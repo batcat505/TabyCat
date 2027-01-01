@@ -1,19 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Tabbycat</title>
-    <link rel="stylesheet" href="popup.css">
+  <meta charset="UTF-8">
+  <title>Tabycat</title>
+  <link rel="stylesheet" href="popup.css">
 </head>
-
 <body>
-    <header>
-        <h1>🐱 Tabbycat</h1>
-        <p>Your tabs, remembered.</p>
-    </header>
+  <header>
+    <img class="logo" src="logo.jpg" alt="Tabycat">
+  </header>
 
-    <div id="tabs"></div>
+  <div id="nyBanner" class="ny-banner" hidden>
+    <canvas id="fireworks" width="344" height="64"></canvas>
+    <div class="ny-label">Happy 2027</div>
+  </div>
 
-    <script src="popup.js"></script>
+  <button id="testTab" type="button">Capture Tab</button>
+  <button id="hibernateTab" type="button">Hibernate + Restore</button>
+
+  <div class="toolbar">
+    <button id="toggleNerds" type="button">Stats for nerds</button>
+    <button id="toggleQuiz" type="button">Quiz show</button>
+    <button id="toggleDirectorsCut" type="button">Director's cut</button>
+  </div>
+
+  <div id="nerdsPanel" class="panel" hidden></div>
+  <div id="quizPanel" class="panel" hidden></div>
+  <div id="directorsCutPanel" class="panel" hidden></div>
+
+  <div id="status"></div>
+  <div id="report"></div>
+
+  <h2>Tabs</h2>
+  <div id="tabs"></div>
+
+  <script src="popup.js"></script>
 </body>
 </html>

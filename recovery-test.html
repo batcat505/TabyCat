@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tabbycat Recovery Lab</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            color: #222;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 18px;
+            background: white;
+            border-bottom: 1px solid #ccc;
+        }
+
+        main {
+            width: 900px;
+            margin: 30px auto;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            resize: both;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .editor {
+            min-height: 180px;
+            padding: 15px;
+            border: 2px dashed #aaa;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background: #ddd;
+            border: 2px solid #999;
+            margin: 20px 0;
+            cursor: grab;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .canvas-wrap {
+            overflow: auto;
+            border: 2px solid #aaa;
+            width: 100%;
+            height: 300px;
+        }
+
+        canvas {
+            background: white;
+            border: 1px solid #aaa;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 9px 15px;
+            cursor: pointer;
+        }
+
+        #counter {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        #timer {
+            font-size: 24px;
+        }
+
+        .tabs button {
+            margin-right: 5px;
+        }
+
+        .panel {
+            display: none;
+            padding: 15px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.45);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .long-space {
+            height: 1800px;
+            padding-top: 500px;
+            text-align: center;
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐱 Tabbycat Recovery Lab</h1>
+    <p>Change EVERYTHING you can. Then we'll see what Tabbycat can remember.</p>
+</header>
+
+<main>
+
+<section>
+    <h2>1. Text Work</h2>
+
+    <input
+        id="search"
+        type="text"
+        placeholder="Type something into this search box..."
+    >
+
+    <br><br>
+
+    <textarea id="notes">
+This is important test work.
+Edit this text.
+Add more text.
+Delete some text.
+Leave the final version here.
+    </textarea>
+
+    <br><br>
+
+    <div
+        id="richEditor"
+        class="editor"
+        contenteditable="true"
+    >
+        This is a rich text editing area.
+        Change this text and select some of it.
+    </div>
+</section>
+
+
+<section>
+    <h2>2. Form State</h2>
+
+    <div class="row">
+
+        <label>
+            <input id="check1" type="checkbox">
+            Checkbox A
+        </label>
+
+        <label>
+            <input id="check2" type="checkbox">
+            Checkbox B
+        </label>
+
+        <label>
+            <input
+                id="radio1"
+                type="radio"
+                name="choice"
+                value="A"
+            >
+            Option A
+        </label>
+
+        <label>
+            <input
+                id="radio2"
+                type="radio"
+                name="choice"
+                value="B"
+            >
+            Option B
+        </label>
+
+    </div>
+
+    <br>
+
+    <label>
+        Range:
+        <input
+            id="range"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+        >
+    </label>
+
+    <span id="rangeValue">50</span>
+
+    <br><br>
+
+    <select id="select">
+        <option>Orange</option>
+        <option>Blue</option>
+        <option>Green</option>
+        <option>Purple</option>
+        <option>Red</option>
+    </select>
+
+</section>
+
+
+<section>
+    <h2>3. Application State</h2>
+
+    <div id="counter">0</div>
+
+    <button id="plus">+</button>
+    <button id="minus">-</button>
+
+    <br><br>
+
+    <div>
+        Timer:
+        <span id="timer">0</span> seconds
+    </div>
+
+    <br>
+
+    <div class="tabs">
+
+        <button data-panel="one">Panel 1</button>
+        <button data-panel="two">Panel 2</button>
+        <button data-panel="three">Panel 3</button>
+
+    </div>
+
+    <div id="one" class="panel active">
+        Panel 1 is currently open.
+    </div>
+
+    <div id="two" class="panel">
+        Panel 2 is currently open.
+    </div>
+
+    <div id="three" class="panel">
+        Panel 3 is currently open.
+    </div>
+
+</section>
+
+
+<section>
+    <h2>4. Drag & Drop</h2>
+
+    <div
+        id="dragBox"
+        class="box"
+        draggable="true"
+    >
+        Drag me
+    </div>
+
+    <div
+        id="dropZone"
+        style="
+            height:150px;
+            border:3px dashed #888;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        "
+    >
+        Drop the box here
+    </div>
+</section>
+
+
+<section>
+    <h2>5. Canvas</h2>
+
+    <p>Draw something here.</p>
+
+    <canvas
+        id="canvas"
+        width="800"
+        height="400"
+    ></canvas>
+
+</section>
+
+
+<section>
+    <h2>6. Modal / UI State</h2>
+
+    <button id="openModal">
+        Open Modal
+    </button>
+
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <h2>Test Modal</h2>
+
+            <p>
+                Leave this open when testing recovery.
+            </p>
+
+            <button id="closeModal">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section>
+    <h2>7. Media</h2>
+
+    <p>We'll eventually test playback position, volume, pause state, etc.</p>
+
+    <audio id="audio" controls>
+        <source
+            src="https://www.w3schools.com/html/horse.ogg"
+            type="audio/ogg"
+        >
+    </audio>
+
+</section>
+
+
+<section>
+    <h2>8. Lots of Scrollable Space</h2>
+
+    <p>
+        Scroll to a very specific location before testing.
+    </p>
+
+    <div class="long-space">
+        🐱 SCROLL POSITION TEST<br><br>
+        Remember where you stopped.
+    </div>
+</section>
+
+</main>
+
+
+<script>
+
+let counter = 0;
+
+document.getElementById("plus").onclick = () => {
+    counter++;
+    document.getElementById("counter").textContent = counter;
+};
+
+document.getElementById("minus").onclick = () => {
+    counter--;
+    document.getElementById("counter").textContent = counter;
+};
+
+
+let seconds = 0;
+
+setInterval(() => {
+
+    seconds++;
+
+    document.getElementById("timer").textContent =
+        seconds;
+
+}, 1000);
+
+
+document.getElementById("range").oninput = event => {
+
+    document.getElementById("rangeValue").textContent =
+        event.target.value;
+
+};
+
+
+document.querySelectorAll(".tabs button").forEach(button => {
+
+    button.onclick = () => {
+
+        document
+            .querySelectorAll(".panel")
+            .forEach(panel =>
+                panel.classList.remove("active")
+            );
+
+        document
+            .getElementById(button.dataset.panel)
+            .classList.add("active");
+
+    };
+
+});
+
+
+let dragged = false;
+
+const dragBox =
+    document.getElementById("dragBox");
+
+const dropZone =
+    document.getElementById("dropZone");
+
+dragBox.addEventListener("dragstart", () => {
+    dragged = true;
+});
+
+dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+});
+
+dropZone.addEventListener("drop", event => {
+
+    event.preventDefault();
+
+    if (dragged) {
+
+        dropZone.textContent =
+            "🐱 Box was dropped here!";
+
+        dropZone.appendChild(dragBox);
+
+        dragged = false;
+    }
+
+});
+
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+let drawing = false;
+
+canvas.addEventListener("mousedown", event => {
+
+    drawing = true;
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        event.offsetX,
+        event.offsetY
+    );
+
+});
+
+canvas.addEventListener("mousemove", event => {
+
+    if (!drawing) return;
+
+    ctx.lineTo(
+        event.offsetX,
+        event.offsetY
+    );
+
+    ctx.stroke();
+
+});
+
+canvas.addEventListener("mouseup", () => {
+    drawing = false;
+});
+
+canvas.addEventListener("mouseleave", () => {
+    drawing = false;
+});
+
+
+document.getElementById("openModal").onclick = () => {
+
+    document
+        .getElementById("modal")
+        .classList.add("show");
+
+};
+
+document.getElementById("closeModal").onclick = () => {
+
+    document
+        .getElementById("modal")
+        .classList.remove("show");
+
+};
+
+</script>
+
+</body>
+</html>

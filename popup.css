@@ -1,70 +1,148 @@
-* {
-    box-sizing: border-box;
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("fonts/BagelFatOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
 }
 
+* { box-sizing: border-box; }
+html, body {
+  width: 360px;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
 body {
-    width: 360px;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background: white;
-    color: #222;
+  font-family: "Bagel Fat One", "Quicksand", "Nunito", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: #222;
 }
-
 header {
-    padding: 14px 16px;
-    border-bottom: 1px solid #ddd;
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: center;
 }
-
-h1 {
-    margin: 0;
-    font-size: 20px;
+.logo {
+  display: block;
+  width: 100%;
+  max-height: 162px;
+  object-fit: contain;
 }
-
-header p {
-    margin: 3px 0 0;
-    font-size: 12px;
-    color: #777;
+.ny-banner {
+  position: relative;
+  margin: 8px 8px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #120d24;
+  color: #fff;
 }
-
-#tabs {
-    max-height: 500px;
-    overflow-y: auto;
-    padding: 8px;
+#fireworks { display: block; width: 100%; height: 64px; }
+.ny-label {
+  padding: 6px 10px;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.45);
 }
-
-h2 {
-    margin: 8px 6px;
-    font-size: 13px;
-    color: #666;
+#testTab, #hibernateTab {
+  width: calc(100% - 16px);
+  margin: 8px 8px 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #eeeeee;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
 }
-
+#testTab:hover { background: #dddddd; }
+#hibernateTab { background: #e8f0ff; }
+#hibernateTab:hover { background: #d7e5ff; }
+.toolbar {
+  display: flex;
+  gap: 6px;
+  margin: 8px 8px 0;
+}
+.toolbar button {
+  flex: 1;
+  padding: 8px 6px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  background: #fafafa;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+}
+.toolbar button:hover { background: #efefef; }
+.panel {
+  margin: 8px 8px 0;
+  padding: 10px;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  background: #f8f9fb;
+  font-size: 13.5px;
+}
+.nerds-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+.panel-btn {
+  margin-top: 8px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #222;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.quiz-q { margin-bottom: 8px; font-size: 14px; }
+.quiz-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 4px 0;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.quiz-opt:hover { background: #eef2ff; }
+.quiz-feedback { margin-top: 6px; color: #444; font-size: 13px; }
+.cut-title { margin-bottom: 6px; font-size: 14px; color: #5b21b6; }
+.cut-note { margin: 5px 0; font-size: 12.5px; line-height: 1.35; color: #333; }
+.cut-tag {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 11.5px;
+}
+#status { padding: 8px 12px 4px; font-size: 13.5px; color: #555; }
+#status[data-tone="ok"] { color: #16a34a; }
+#status[data-tone="err"] { color: #dc2626; }
+#status[data-tone="warn"] { color: #d97706; }
+#status[data-tone="work"] { color: #2563eb; }
+#stats { color: #7c3aed; }
+#tabs { max-height: 500px; overflow-y: auto; padding: 6px 8px 8px; }
+h2 { margin: 8px 8px 4px; font-size: 15px; color: #666; }
 .tab {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 9px;
-    border-radius: 7px;
-    cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  cursor: pointer;
 }
-
-.tab:hover {
-    background: #eeeeee;
-}
-
-.tab-title {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.recovery button {
-    flex-shrink: 0;
-    padding: 5px 9px;
-    border: 0;
-    border-radius: 5px;
-    cursor: pointer;
-}
+.tab:hover { background: #eeeeee; }
+#report { max-height: 260px; overflow-y: auto; padding: 0 8px; }
+.item { padding: 3px 6px; font-size: 13.5px; overflow-wrap: anywhere; }
